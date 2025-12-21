@@ -1,101 +1,152 @@
 <!-- components/Admin/AdminSectionMediaContent.vue -->
 <template>
-  <div class="space-y-4">
-    <!-- Notice banner (shared across all pages that use this component) -->
-    <div v-if="notice" class="mb-2">
-      <div
-        class="flex items-center justify-between rounded-md border px-4 py-2 text-sm"
-        :class="
-          notice.type === 'success'
-            ? 'border-emerald-300 bg-emerald-50 text-emerald-800'
-            : 'border-red-300 bg-red-50 text-red-800'
-        "
-      >
-        <span>{{ notice.title }}</span>
-        <button
-          type="button"
-          class="ml-3 inline-flex h-5 w-5 items-center justify-center rounded-full border border-current text-xs font-bold leading-none"
-          @click="$emit('clear-notice')"
+  <div class="space-y-5">
+    <!-- Notice banner -->
+    <transition name="fade">
+      <div v-if="notice" class="mb-2">
+        <div
+          class="flex items-start justify-between gap-3 rounded-xl border px-4 py-3 text-sm shadow-sm"
+          :class="
+            notice.type === 'success'
+              ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
+              : 'border-red-200 bg-red-50 text-red-900'
+          "
         >
-          <span aria-hidden="true">×</span>
-          <span class="sr-only">Close</span>
-        </button>
+          <div class="flex items-start gap-2">
+            <span
+              class="mt-0.5 inline-flex h-5 w-5 items-center justify-center rounded-full border border-current text-[11px] font-bold leading-none"
+              aria-hidden="true"
+            >
+              {{ notice.type === 'success' ? '✓' : '!' }}
+            </span>
+            <span class="leading-relaxed">{{ notice.title }}</span>
+          </div>
+
+          <UiButton
+            type="button"
+            variant="ghost"
+            class="h-8 w-8 rounded-full p-0 text-current hover:bg-black/5"
+            @click="$emit('clear-notice')"
+            aria-label="Close notice"
+          >
+            ×
+          </UiButton>
+        </div>
       </div>
-    </div>
+    </transition>
 
     <!-- Main grid -->
     <div class="grid gap-6">
       <!-- Cover Image -->
-      <div>
-        <label class="mb-1 block font-semibold">Cover Image</label>
+      <section class="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
+        <div class="mb-3 flex items-start justify-between gap-3">
+          <div>
+            <h3 class="text-sm font-semibold text-gray-900">Cover Image</h3>
+            <p class="mt-1 text-xs text-gray-500">
+              Upload a cover image. It will appear at the top of the public page.
+            </p>
+          </div>
+
+          <span
+            v-if="pendingCoverPreview"
+            class="rounded-full bg-amber-50 px-2 py-1 text-[11px] font-semibold text-amber-700 ring-1 ring-amber-200"
+          >
+            Not saved
+          </span>
+        </div>
 
         <UiSingleImageUpload
           :imageUrl="coverPreviewUrl"
           @change="(e) => $emit('cover-change', e)"
         />
 
-        <p v-if="pendingCoverPreview" class="mt-1 text-xs text-amber-600">
+        <p v-if="pendingCoverPreview" class="mt-2 text-xs text-amber-700">
           This image is not saved yet — it will be uploaded when you click
           <b>Save Changes</b>.
         </p>
-      </div>
+      </section>
 
       <!-- Promotional Video (optional) -->
-      <div v-if="showVideoField">
-        <label class="mb-1 block font-semibold">
-          {{ videoLabel }}
-          <span class="text-xs font-normal text-gray-500">(optional)</span>
-        </label>
-        <input
-          v-model="videoModel"
-          type="url"
-          class="input input-bordered w-full"
-          :placeholder="videoPlaceholder"
-        />
-        <p class="mt-1 text-xs text-gray-500">
-          {{ videoHint }}
-        </p>
+      <section
+        v-if="showVideoField"
+        class="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm"
+      >
+        <div class="mb-3">
+          <h3 class="text-sm font-semibold text-gray-900">
+            {{ videoLabel }}
+            <span class="text-xs font-normal text-gray-500">(optional)</span>
+          </h3>
+          <p class="mt-1 text-xs text-gray-500">
+            {{ videoHint }}
+          </p>
+        </div>
+
+        <!-- Use UiInput + UiButton (requested) -->
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+          <UiInput
+            v-model="videoModel"
+            type="url"
+            class="w-full"
+            :placeholder="videoPlaceholder"
+          />
+
+          <UiButton
+            type="button"
+            variant="outline"
+            class="shrink-0"
+            :disabled="!videoModel.trim()"
+            @click="clearVideo"
+          >
+            Clear
+          </UiButton>
+        </div>
 
         <!-- Video preview (if we can build an embed URL) -->
         <div
           v-if="normalizedVideoEmbedUrl"
-          class="mt-3 aspect-video w-full overflow-hidden rounded border bg-black"
+          class="mt-4 overflow-hidden rounded-xl border bg-black"
         >
-          <iframe
-            :src="normalizedVideoEmbedUrl"
-            class="h-full w-full"
-            frameborder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowfullscreen
-          />
+          <div class="aspect-video w-full">
+            <iframe
+              :src="normalizedVideoEmbedUrl"
+              class="h-full w-full"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+            />
+          </div>
         </div>
-      </div>
+      </section>
 
       <!-- Content -->
-      <div>
-        <label class="mb-2 block font-semibold">Content</label>
+      <section class="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
+        <div class="mb-3 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+          <div>
+            <h3 class="text-sm font-semibold text-gray-900">Content</h3>
+            <p class="mt-1 text-xs text-gray-500">
+              Use the editor to format text, insert images, and build the page content.
+            </p>
+          </div>
 
-        <!-- Edit / Cancel toggle -->
-        <UiButton
-          class="bg-maroon text-white hover:opacity-90"
-          type="button"
-          @click="$emit('toggle-edit')"
-        >
-          {{ isEditing ? 'Cancel' : 'Edit Content' }}
-        </UiButton>
+          <!-- Edit / Cancel toggle -->
+          <UiButton
+            class="bg-maroon text-white hover:opacity-90"
+            type="button"
+            @click="$emit('toggle-edit')"
+          >
+            {{ isEditing ? 'Cancel' : 'Edit Content' }}
+          </UiButton>
+        </div>
 
         <!-- PREVIEW -->
         <div
           v-if="!isEditing"
-          class="cet-content prose max-w-none rounded border bg-white p-4 shadow"
+          class="cet-content prose max-w-none rounded-xl border border-gray-200 bg-white p-4"
           v-html="contentModel"
         />
 
         <!-- EDITOR -->
-        <div
-          v-else
-          class="cet-content prose max-w-none rounded border bg-white p-4 shadow"
-        >
+        <div v-else class="cet-content prose max-w-none rounded-xl border border-gray-200 bg-white p-4">
           <UiTiptapEditor
             v-model="contentModel"
             :editing="isEditing"
@@ -103,19 +154,34 @@
           />
         </div>
 
-        <!-- Save -->
-        <div class="mt-4 flex items-center justify-end gap-3">
-          <span v-if="!isDirty" class="text-sm text-gray-400">No changes</span>
-          <UiButton
-            class="bg-maroon text-white hover:opacity-90 disabled:opacity-50"
-            type="button"
-            :disabled="!isDirty || saving"
-            @click="$emit('save')"
-          >
-            {{ saving ? 'Saving…' : 'Save Changes' }}
-          </UiButton>
+        <!-- Save bar -->
+        <div class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div class="text-sm">
+            <span v-if="!isDirty" class="text-gray-400">No changes</span>
+            <span v-else class="font-medium text-amber-700">Unsaved changes</span>
+          </div>
+
+          <div class="flex items-center justify-end gap-2">
+            <UiButton
+              type="button"
+              variant="outline"
+              :disabled="(!isDirty && !pendingCoverPreview) || saving"
+              @click="$emit('toggle-edit')"
+            >
+              {{ isEditing ? 'Cancel' : 'Close' }}
+            </UiButton>
+
+            <UiButton
+              class="bg-maroon text-white hover:opacity-90 disabled:opacity-50"
+              type="button"
+              :disabled="(!isDirty && !pendingCoverPreview) || saving"
+              @click="$emit('save')"
+            >
+              {{ saving ? 'Saving…' : 'Save Changes' }}
+            </UiButton>
+          </div>
         </div>
-      </div>
+      </section>
     </div>
   </div>
 </template>
@@ -198,6 +264,11 @@ const videoModel = computed({
   set: (val: string) => emit('update:videoUrl', val),
 })
 
+/** Clear the video field quickly */
+function clearVideo() {
+  videoModel.value = ''
+}
+
 /** Normalized embed URL for previewing the video */
 const normalizedVideoEmbedUrl = computed(() => {
   const raw = videoModel.value?.trim()
@@ -218,9 +289,7 @@ const normalizedVideoEmbedUrl = computed(() => {
         videoId = u.searchParams.get('v') || ''
       }
 
-      if (videoId) {
-        return `https://www.youtube.com/embed/${videoId}`
-      }
+      if (videoId) return `https://www.youtube.com/embed/${videoId}`
       return raw
     }
 
@@ -244,7 +313,7 @@ const normalizedVideoEmbedUrl = computed(() => {
 
 .EditorContent {
   border: 1px solid #e5e7eb;
-  border-radius: 0.375rem;
+  border-radius: 0.75rem;
   padding: 1rem;
   min-height: 300px;
   background-color: #ffffff;
@@ -260,5 +329,15 @@ const normalizedVideoEmbedUrl = computed(() => {
 .EditorContent span[style*='font-size'],
 .EditorContent span[style*='color'] {
   display: inline-block;
+}
+
+/* tiny transition for notice */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.15s ease;
+}
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
 }
 </style>
