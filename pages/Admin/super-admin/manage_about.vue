@@ -237,7 +237,7 @@
                   </Field>
 
                   <div class="flex items-center gap-2">
-                    <UiButton type="submit" class="text-white bg-maroon" :disabled="saving">
+                    <UiButton type="submit" class="text-white bg-red-900 hover:bg-red-800" :disabled="saving">
                       Save Title
                     </UiButton>
                   </div>
