@@ -1,16 +1,16 @@
 <template>
   <main class="pb-4 bg-white">
     <!-- Header with dynamic cover image -->
-    <div class="relative flex items-center w-full font-playfair">
+    <div class="relative flex items-center w-full">
       <img
         :src="obeData?.coverImageUrl || '/images/fallback.jpg'"
         alt="OBE Cover"
         class="object-cover w-full h-44 md:h-128"
       />
       <div
-        class="absolute left-6 top-16 bg-gray-700/90 px-2 py-2 md:left-[120px] md:top-40 md:px-4 md:py-4"
+        class="absolute left-6 top-16 bg-red-900/80 px-2 py-2 md:left-[120px] md:top-40 md:px-4 md:py-4"
       >
-        <span class="text-xl text-white md:text-6xl">
+        <span class="text-xl font-bold text-white md:text-6xl font-montserrat">
           Outcome-Based Education
         </span>
       </div>
@@ -50,7 +50,7 @@
           class="px-6 py-8 border rounded-lg bg-neutral-100 border-neutral-200 md:px-10 md:py-10"
         >
           <div
-            class="prose cet-content max-w-none"
+            class="prose cet-content max-w-none font-roboto"
             v-html="obeData?.content"
           ></div>
         </div>

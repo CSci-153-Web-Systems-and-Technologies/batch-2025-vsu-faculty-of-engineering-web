@@ -1,7 +1,7 @@
 <template>
   <main>
     <!-- Cover -->
-    <div class="relative flex items-center w-full font-playfair">
+    <div class="relative flex items-center w-full">
       <img
         :src="coverImageUrl"
         alt="Offices and Administration cover"
@@ -10,20 +10,20 @@
       <div
         class="absolute top-16 md:top-40 left-6 md:left-[120px] md:px-4 md:py-4 px-2 py-2 bg-red-900/80"
       >
-        <span class="text-xl text-white md:text-6xl">News</span>
+        <span class="text-xl font-bold text-white md:text-6xl font-montserrat">News</span>
       </div>
     </div>
 
     <!-- Heading -->
     <div class="mx-auto mt-8 text-center md:mb-8">
       <span
-        class="text-2xl font-extrabold tracking-wide text-red-900 uppercase font-playfair md:text-5xl"
+        class="text-2xl font-extrabold tracking-wide text-red-900 uppercase font-montserrat md:text-5xl"
       >
         Faculty News
       </span>
     </div>
 
-    <div class="max-w-7xl px-4 pt-5 pb-8 mx-auto md:py-8 md:my-7">
+    <div class="px-4 pt-5 pb-8 mx-auto max-w-7xl md:py-8 md:my-7">
       <!-- Wrapper for list + pagination -->
       <div v-if="totalNews > 0">
         <!-- News List -->
@@ -33,10 +33,10 @@
           <div
             v-for="news in paginatedNews"
             :key="news.id"
-            class="flex flex-col p-6 space-y-4 bg-white border border-gray-200 shadow-xl rounded-xl h-full"
+            class="flex flex-col h-full p-6 space-y-4 bg-white border border-gray-200 shadow-xl rounded-xl"
           >
             <!-- Title -->
-            <h2 class="text-2xl font-bold text-maroon line-clamp-2">
+            <h2 class="text-2xl font-bold text-maroon line-clamp-2 font-galada">
               {{ news.title }}
             </h2>
 
@@ -92,7 +92,7 @@
               />
 
               <!-- Description (clamped) -->
-              <p class="text-gray-700 text-justify line-clamp-3">
+              <p class="text-justify text-gray-700 line-clamp-3 font-roboto">
                 {{ news.description }}
               </p>
             </div>

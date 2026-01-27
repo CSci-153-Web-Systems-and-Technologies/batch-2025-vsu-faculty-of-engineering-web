@@ -38,7 +38,7 @@
       />
 
       <!-- Title -->
-      <h1 class="text-4xl font-bold text-maroon font-montserrat">
+      <h1 class="text-4xl font-bold text-maroon font-galada">
         {{ event?.title }}
       </h1>
 
@@ -51,13 +51,13 @@
       <span class="text-xs text-gray-600">Published Date: {{ formatPublishedDate(event?.createdAt as any) }}</span>
 
       <!-- Description -->
-      <p class="text-gray-800">
+      <p class="text-gray-800 font-roboto">
         {{ event?.description }}
       </p>
 
       <!-- CONTENT -->
       <!-- 👇 IMPORTANT: use .tiptap-render (NOT .prose) to keep paragraph spacing tight -->
-      <div class="tiptap-render max-w-none" v-html="event?.content || ''"></div>
+      <div class="tiptap-render max-w-none font-roboto" v-html="event?.content || ''"></div>
     </div>
   </main>
 </template>

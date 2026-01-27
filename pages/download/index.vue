@@ -1,6 +1,6 @@
 <template>
   <main class="bg-white">
-     <div class="relative flex items-center w-full font-playfair">
+     <div class="relative flex items-center w-full ">
       <img
         :src="coverImageUrl"
         alt="Offices and Administration cover"
@@ -9,14 +9,14 @@
       <div
         class="absolute top-16 md:top-40 left-6 md:left-[120px] md:px-4 md:py-4 px-2 py-2 bg-red-900/80"
       >
-        <span class="text-xl text-white md:text-6xl">Download</span>
+        <span class="text-xl font-bold text-white md:text-6xl font-montserrat">Download</span>
       </div>
     </div>
     <div class="max-w-5xl px-4 py-8 mx-auto">
       <!-- Page title -->
       <div class="mx-auto mt-8 text-center md:mb-8">
       <span
-        class="text-2xl font-extrabold tracking-wide text-red-900 uppercase font-playfair md:text-5xl"
+        class="text-2xl font-extrabold tracking-wide text-red-900 uppercase font-montserrat md:text-5xl"
       >
         FACULTY DOWNLOADS
       </span>

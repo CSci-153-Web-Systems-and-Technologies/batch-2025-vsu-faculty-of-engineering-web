@@ -1,7 +1,7 @@
 <template>
   <main class="bg-white">
     <!-- Cover -->
-    <div class="relative flex items-center w-full font-playfair">
+    <div class="relative flex items-center w-full ">
        <img
         :src="coverImageUrl"
         alt="Offices and Administration cover"
@@ -10,13 +10,13 @@
       <div
         class="absolute top-16 md:top-40 left-6 md:left-[120px] md:px-4 md:py-4 px-2 py-2 bg-red-900/80"
       >
-        <span class="text-xl text-white md:text-6xl">Research</span>
+        <span class="text-xl font-bold text-white md:text-6xl font-montserrat">Research</span>
       </div>
     </div>
 
     <div class="mx-auto mt-8 text-center md:mb-8">
       <span
-        class="text-2xl font-extrabold tracking-wide text-red-900 uppercase font-playfair md:text-5xl"
+        class="text-2xl font-extrabold tracking-wide text-red-900 uppercase font-montserrat md:text-5xl"
       >
         RESEARCH PUBLICATIONS
       </span>
@@ -101,7 +101,7 @@
           @click="goToAllResearch"
           class="text-base font-semibold text-red-900 bg-transparent hover:bg-transparent"
         >
-          See all events...
+          See all research...
         </UiButton>
       </div>
     </section>
