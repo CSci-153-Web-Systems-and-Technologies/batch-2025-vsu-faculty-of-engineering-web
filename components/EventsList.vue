@@ -9,7 +9,7 @@
       >
         <!-- DATE LABEL -->
         <span
-          class="pl-5 pr-5 font-semibold text-red-800 text-md font-inter md:text-2xl"
+          class="pl-5 pr-5 font-semibold text-red-800 text-md font-montserrat md:text-2xl"
         >
           {{ dateLabelComputed }}: {{ formatPrimaryDate(item) }}
         </span>
@@ -61,14 +61,14 @@
               :key="i"
               class="bg-gray-400 rounded-full size-2"
               :class="{ '!bg-gray-800 scale-125': getItemCurrentSlide(item.id) === i }"
-              @click="setItemSlide(item.id, i)"
+              @click="setItemSlide(item.id, Number(i))"
             />
           </div>
         </UiCarousel>
 
         <!-- TITLE + PUBLISH DATE -->
         <div class="pb-2 pl-5 pr-5 md:pt-2">
-          <span class="text-xl font-semibold font-roboto md:text-2xl">
+          <span class="text-xl font-semibold font-galada md:text-2xl">
             {{ item.title }}
           </span>
           <div class="text-sm italic text-gray-600">

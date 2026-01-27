@@ -18,16 +18,16 @@
       />
     </div>
 
-    <h1 class="text-4xl font-bold text-red-900 font-montserrat">{{ news?.title }}</h1>
+    <h1 class="text-4xl font-bold text-red-900 font-galada">{{ news?.title }}</h1>
 
     <div class="mb-6 text-sm text-gray-500">
       <span>By {{ news?.author || 'Unknown' }}</span> |
       <span>{{ formatDate(news?.createdAt as any) }}</span>
     </div>
 
-    <p class="text-lg text-gray-700">{{ news?.description }}</p>
+    <p class="text-lg text-gray-700 font-roboto">{{ news?.description }}</p>
 
-    <div class="tiptap-render max-w-none" v-html="news?.content || ''"></div>
+    <div class="tiptap-render max-w-none font-roboto" v-html="news?.content || ''"></div>
   </div>
   <PhotoModal
     v-model="showPhotoModal"
@@ -136,7 +136,5 @@ function formatDate(ts?: Timestamp | { seconds: number } | Date | null) {
 .text-maroon { color: #740505; }
 .border-maroon { border-color: #740505; }
 .bg-maroon { background-color: #740505; }
-*{
-  outline: 1px solid red; 
-}
+
 </style>

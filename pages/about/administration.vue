@@ -1,7 +1,7 @@
 <template>
   <main class="relative mb-4 bg-white">
     <!-- Hero / Cover -->
-    <div class="relative flex items-center w-full border-b-2 font-playfair">
+    <div class="relative flex items-center w-full border-b-2">
       <img
         :src="coverImageUrl"
         alt="Offices and Administration cover"
@@ -10,7 +10,7 @@
       <div
         class="absolute top-16 md:top-40 left-6 md:left-[120px] px-4 py-4 bg-gray-700/90"
       >
-        <span class="text-xl text-white md:text-6xl">
+        <span class="text-xl font-bold text-white md:text-6xl font-montserrat">
           Offices and Administration
         </span>
       </div>
@@ -22,7 +22,7 @@
         class="w-full pt-8 pb-12 mt-10 border border-gray-200 shadow-md rounded-3xl bg-neutral-50 md:mt-14 md:px-10"
       >
         <!-- Title -->
-        <div class="pb-5 font-bold text-center font-playfair md:pt-2">
+        <div class="pb-5 font-bold text-center md:pt-2 font-montserrat">
           <span class="block text-2xl text-red-900 md:text-5xl">
             FACULTY OF ENGINEERING
           </span>
@@ -37,7 +37,7 @@
           class="flex flex-col items-center justify-center mt-10 space-y-4 md:mt-14"
         >
           <span
-            class="text-xl font-bold font-roboto_condensed text-green-950 md:text-3xl"
+            class="text-xl font-bold font-montserrat text-green-950 md:text-3xl"
           >
             COLLEGE DEAN
           </span>
@@ -58,7 +58,7 @@
           class="flex flex-col items-center justify-center mt-10 space-y-4 md:mt-14"
         >
           <span
-            class="text-xl font-bold font-roboto_condensed text-green-950 md:text-3xl"
+            class="text-xl font-bold font-montserrat text-green-950 md:text-3xl"
           >
             COLLEGE SECRETARY
           </span>
@@ -80,7 +80,7 @@
         >
           <div class="flex justify-center mb-6">
             <span
-              class="text-xl font-bold font-roboto_condensed text-green-950 md:text-3xl"
+              class="text-xl font-bold font-montserrat text-green-950 md:text-3xl"
             >
               DEPARTMENT HEADS
             </span>
@@ -105,7 +105,7 @@
         >
           <div class="flex justify-center mb-6">
             <span
-              class="text-xl font-bold font-roboto_condensed text-green-950 md:text-3xl"
+              class="text-xl font-bold font-montserrat text-green-950 md:text-3xl"
             >
               ADMINISTRATIVE STAFF
             </span>

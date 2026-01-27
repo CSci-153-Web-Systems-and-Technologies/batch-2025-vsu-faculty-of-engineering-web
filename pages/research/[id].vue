@@ -15,7 +15,7 @@
     <!-- Research Content -->
     <div v-if="research" class="mt-6">
       <!-- Title -->
-      <h1 class="mb-2 text-4xl font-bold text-red-900 font-montserrat">{{ research.title }}</h1>
+      <h1 class="mb-2 text-4xl font-bold text-red-900 font-galada">{{ research.title }}</h1>
 
       <!-- Meta (Date • Department • Researchers) -->
       <div class="flex flex-wrap items-center mb-6 text-sm text-gray-600 gap-x-3 gap-y-1">
@@ -73,14 +73,14 @@
       </div>
 
       <!-- Description -->
-      <p v-if="research.description" class="text-gray-800 ">
+      <p v-if="research.description" class="text-gray-800 font-roboto">
         {{ research.description }}
       </p>
 
       <!-- Rich Content -->
       <div
         v-html="research.content"
-        class="prose max-w-none prose-img:rounded"
+        class="prose max-w-none prose-img:rounded-md font-roboto"
       />
       <PhotoModal
         v-model="showPhotoModal"
