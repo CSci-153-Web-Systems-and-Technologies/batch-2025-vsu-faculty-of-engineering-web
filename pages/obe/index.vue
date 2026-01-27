@@ -8,7 +8,7 @@
         class="object-cover w-full h-44 md:h-128"
       />
       <div
-        class="absolute left-6 top-16 bg-red-900/90 px-2 py-2 md:left-[120px] md:top-40 md:px-4 md:py-4"
+        class="absolute left-6 top-16 bg-red-900/80 px-2 py-2 md:left-[120px] md:top-40 md:px-4 md:py-4"
       >
         <span class="text-xl font-bold text-white md:text-6xl font-montserrat">
           Outcome-Based Education
